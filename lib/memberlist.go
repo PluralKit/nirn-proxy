@@ -9,6 +9,12 @@ import (
 func InitMemberList(knownMembers []string, port int, proxyPort string, manager *QueueManager) *memberlist.Memberlist {
 	config := memberlist.DefaultLANConfig()
 	config.BindPort = port
+
+	flyPrivateIP := os.Getenv("FLY_PRIVATE_IP")
+	if flyPrivateIP != "" {
+		config.AdvertiseAddr = flyPrivateIP
+	}
+
 	config.AdvertisePort = port
 	config.Delegate = NirnDelegate{
 		proxyPort: proxyPort,
